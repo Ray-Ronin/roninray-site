@@ -146,6 +146,38 @@ details pre {
 /* Each part of the time gets a bar showing its share of the total; time.js sets --w from the hours. */
 .time-rows .bar { grid-column: 1 / -1; height: 6px; background: var(--key); }
 .time-rows .bar::before { content: ""; display: block; height: 100%; width: var(--w, 0%); background: var(--dot); opacity: .8; }
+/* The website's total sits under the game's headline, so its number is smaller. */
+.big-total.sub b { font-size: clamp(18px, 3.4vw, 24px); color: var(--white); }
+
+/* "When I worked on the game": one row per day, 6 AM to midnight, a block per commit (time.js draws it). */
+.work-cal { max-width: 64ch; font-size: 13px; color: var(--dim); }
+.work-cal > p { margin: 0; }
+.cal-days { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+.cal-row { display: grid; grid-template-columns: 6.5em minmax(0, 1fr) 4em; align-items: center; gap: 10px; }
+.cal-date { white-space: nowrap; color: var(--soft); }
+.cal-hours { text-align: right; white-space: nowrap; }
+.cal-strip { position: relative; height: 14px; background: var(--key);
+  /* A faint line every 3 hours (the strip is 18 hours wide). */
+  background-image: repeating-linear-gradient(to right, transparent 0 calc(100% / 6 - 1px), var(--line) calc(100% / 6 - 1px) calc(100% / 6)); }
+.cal-block { position: absolute; top: 0; bottom: 0; min-width: 2px; background: var(--dot); }
+.cal-block.playtest { background: var(--soft); }
+.cal-axis { margin-bottom: 4px; }
+.cal-axis .cal-strip { height: 1.2em; background: none; }
+.cal-tick { position: absolute; transform: translateX(-50%); font-size: 11px; }
+.cal-tick:first-child { transform: none; }
+.cal-tick:last-child { transform: translateX(-100%); }
+.cal-off { padding: 2px 0 2px 6.5em; margin-left: 10px; font-size: 11px; color: var(--dim); }
+.cal-legend { margin: 10px 0 0; font-size: 12px; }
+.page section > p.cal-note { margin-top: -12px; font-size: 13px; color: var(--dim); }
+.cal-key { display: inline-block; width: 10px; height: 10px; margin-left: 12px; vertical-align: -1px; background: var(--dot); }
+.cal-key:first-child { margin-left: 0; }
+.cal-key.playtest { background: var(--soft); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 480px) {
+  .cal-row { grid-template-columns: 3.8em minmax(0, 1fr) 3.4em; gap: 6px; }
+  .cal-wd, .cal-tick.minor { display: none; }
+  .cal-off { padding-left: 3.8em; margin-left: 6px; }
+}
 
 
 

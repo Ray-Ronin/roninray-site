@@ -11,7 +11,7 @@ The homepage and build log for **Hogg Squash**, Ronin Ray's GT Capstone project.
 | --- | --- | --- |
 | `/` | `public/index.html` | Arcade-style title screen: play the game, or read about the project |
 | `/about/` | `public/about/index.html` | Start here: purpose, guiding question, what was made, who did what |
-| `/tools/` | `public/tools/index.html` | Tools & Methods (nav: TOOLS): the 1992 arcade game, methods, tools, what it cost, how long it took (counted live by `assets/time.js`) |
+| `/tools/` | `public/tools/index.html` | Tools & Methods (nav: TOOLS): the 1992 arcade game, methods, tools, what it cost, how long it took, game and website apart, with a calendar of when the game was worked on (counted live by `assets/time.js`) |
 | `/build/` | `public/build/index.html` | The build log (process record): every game commit in plain English, each step collapsible |
 | `/versions/` | `public/versions/index.html` | Play old versions (nav: VERSIONS): one card per playable version, drawn by `assets/versions-page.js` from `data.json` |
 | `/findings/` | `public/findings/index.html` | Answers to my questions first, then the data, limitations, perspectives, ethics and reflection |

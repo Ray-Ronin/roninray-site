@@ -92,16 +92,24 @@
       <section id="time" aria-labelledby="time-h">
         <h2 id="time-h">HOW LONG IT TOOK</h2>
         <!-- /assets/time.js fills these in again: game commits from /build/data.json plus any newer ones on GitHub, website commits from GitHub,
-             and play-tests from the game's commit subjects. The numbers written here are the fallback, as of 2026-12-01. Change the rates in time.js. -->
-        <p class="big-total"><b>~<span data-t="total">35</span> hours</b><span><span data-t="first">October 18</span> &ndash; <span data-t="last">November 30, 2026</span></span></p>
-        <ul class="time-rows">
-          <li style="--w: 48%" data-part="game"><span class="what">Directing Claude on the game<small><span data-t="commits">100</span> commits &times; 10 min</small></span><span class="amt"><span data-t="commit-hours">17</span> h</span><span class="bar" aria-hidden="true"></span></li>
-          <li style="--w: 17%" data-part="site"><span class="what">Building this website<small><span data-t="site-commits">36</span> commits &times; 10 min</small></span><span class="amt"><span data-t="site-hours">6</span> h</span><span class="bar" aria-hidden="true"></span></li>
-          <li style="--w: 14%" data-part="playtests"><span class="what">Play-testing<small><span data-t="playtests">10</span> play-tests &times; 30 min</small></span><span class="amt"><span data-t="playtest-hours">5</span> h</span><span class="bar" aria-hidden="true"></span></li>
-          <li style="--w: 12%" data-part="research"><span class="what">Research and planning with Claude<small>One-time estimate</small></span><span class="amt">4 h</span><span class="bar" aria-hidden="true"></span></li>
-          <li style="--w: 9%" data-part="writing"><span class="what">Capstone writing outside the website<small>One-time estimate</small></span><span class="amt">3 h</span><span class="bar" aria-hidden="true"></span></li>
+             and play-tests from the game's commit subjects. It also draws the calendar. The numbers written here are the fallback, as of 2026-12-01.
+             Change the rates in time.js (17 min per game commit and 7 min per website commit are the median gaps between back-to-back commits). -->
+        <p class="big-total"><b>~<span data-t="game-total">38</span> hours</b><span>on the game, <span data-t="first">October 18</span> &ndash; <span data-t="last">December 1, 2026</span></span></p>
+        <ul class="time-rows" data-group="game">
+          <li style="--w: 76%" data-part="commits"><span class="what">Directing Claude on the game<small><span data-t="commits">101</span> commits &times; 17 min</small></span><span class="amt"><span data-t="commit-hours">29</span> h</span><span class="bar" aria-hidden="true"></span></li>
+          <li style="--w: 13%" data-part="playtests"><span class="what">Play-testing<small><span data-t="playtests">10</span> play-tests &times; 30 min</small></span><span class="amt"><span data-t="playtest-hours">5</span> h</span><span class="bar" aria-hidden="true"></span></li>
+          <li style="--w: 11%" data-part="research"><span class="what">Research and planning with Claude<small>Before any code: reading about the 1992 game, running it in an emulator with a robot player, and decompiling it to copy its ball physics (see <a href="#methods">Methods</a>). One-time estimate</small></span><span class="amt">4 h</span><span class="bar" aria-hidden="true"></span></li>
         </ul>
-        <p><b>How this was estimated.</b> This is an estimate, not a timesheet. A commit is one saved change, to the game or to this website. For each one I count about 10 minutes of my time: asking Claude for it, reading what it did, trying it and approving it. Each play-test (CP-A, CP-B and so on) counts about 30 minutes of playing, writing notes and deciding what to fix. Research and the Capstone writing I did outside the website aren&rsquo;t in any commits, so those are one-time guesses. It doesn&rsquo;t count the time Claude spent working on its own, or the time my dad spent setting up Cloudflare and GitHub and signing up for the AI services.</p>
+        <h3>WHEN I WORKED ON THE GAME</h3>
+        <div class="work-cal" id="work-cal"><p>Each game commit as a block of time on its day, drawn from GitHub. It needs JavaScript to show.</p></div>
+        <p class="cal-note">Every block is a real commit, at the time GitHub recorded it. Anyone can check them in the game&rsquo;s <a href="https://github.com/Ray-Ronin/hogg-squash/commits/main" target="_blank" rel="noopener">public commit history</a>.</p>
+        <h3>THE WEBSITE</h3>
+        <p class="big-total sub"><b>~<span data-t="site-total">7</span> hours</b><span>building this website and the Capstone write-up</span></p>
+        <ul class="time-rows" data-group="site">
+          <li style="--w: 59%" data-part="site"><span class="what">Building this website<small><span data-t="site-commits">38</span> commits &times; 7 min</small></span><span class="amt"><span data-t="site-hours">4</span> h</span><span class="bar" aria-hidden="true"></span></li>
+          <li style="--w: 41%" data-part="writing"><span class="what">Capstone writing outside the website<small>One-time estimate</small></span><span class="amt">3 h</span><span class="bar" aria-hidden="true"></span></li>
+        </ul>
+        <p><b>How this was estimated.</b> This is an estimate, not a timesheet. A commit is one saved change to the game or this website. When I worked back to back, GitHub shows a commit about every 17 minutes on the game and every 7 on the website, so that&rsquo;s what each one counts: asking Claude, waiting, checking its work and approving it. Each play-test (CP-A, CP-B and so on) counts about 30 minutes. Research and outside writing aren&rsquo;t in any commits, so those are guesses. The calendar places each commit&rsquo;s time on its day, so it&rsquo;s roughly when I worked, not to the minute. It leaves out my dad&rsquo;s time setting up Cloudflare, GitHub and the AI accounts.</p>
         <p>The commit and play-test counts come straight from GitHub, so they update by themselves as I keep working.</p>
       </section>
 
