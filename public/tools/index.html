@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Tools &amp; Methods · Hogg Squash · Ronin Ray</title>
-  <meta name="description" content="How the 1992 arcade game was studied for Hogg Squash: the methods, the tools, what it cost and how long it took.">
+  <meta name="description" content="The tools behind Hogg Squash, what they cost, how long it took, and the methods used to study the 1992 arcade game.">
   <meta property="og:title" content="Tools &amp; Methods · Hogg Squash">
-  <meta property="og:description" content="How the 1992 arcade game was studied for Hogg Squash: the methods, the tools, what it cost and how long it took.">
-  <meta property="og:url" content="https://roninray.com/research/">
+  <meta property="og:description" content="The tools behind Hogg Squash, what they cost, how long it took, and the methods used to study the 1992 arcade game.">
+  <meta property="og:url" content="https://roninray.com/tools/">
   <meta name="theme-color" content="#050505">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,16 +22,16 @@
   <div class="screen reading">
     <header class="masthead">
       <div class="hud">
-        <span><a href="/" style="color:inherit;text-decoration:none">&lt; START</a></span>
+        <span><a href="/">&lt; START</a></span>
         <span>GT CAPSTONE</span>
         <span class="hi">TOOLS</span>
       </div>
       <!-- Site nav: the same on every reading page (only aria-current moves). npm run check compares them. -->
       <nav class="site-nav" aria-label="Site">
         <a href="/about/">ABOUT</a>
-        <a href="/research/" aria-current="page">TOOLS</a>
+        <a href="/tools/" aria-current="page">TOOLS</a>
         <a href="/build/">BUILD LOG</a>
-        <a href="/old-versions/">VERSIONS</a>
+        <a href="/versions/">VERSIONS</a>
         <a href="/findings/">FINDINGS</a>
         <a href="/sources/">SOURCES</a>
         <a href="/faq/">FAQ</a>
@@ -40,17 +40,18 @@
     </header>
 
     <!-- Every number on this page comes from a doc in the game repo (github.com/Ray-Ronin/hogg-squash); the comment next to it names the doc.
-         Short names: 1992 = docs/research/squash-1992-research.md · logic = docs/research/squash-game-logic.md ·
-         physics = docs/research/physics-core.md · phaser = docs/research/canvas-vs-phaser.md · decisions = docs/decisions.md ·
+         Short names: 1992 = docs/tools/squash-1992-research.md · logic = docs/tools/squash-game-logic.md ·
+         physics = docs/tools/physics-core.md · phaser = docs/tools/canvas-vs-phaser.md · decisions = docs/decisions.md ·
          baselines = test/baselines.json · projection = public/hogg-squash/js/render/projection.js -->
     <main class="page">
       <header class="intro">
         <h1 class="title">TOOLS &amp;<br>METHODS</h1>
+        <p>The tools behind Hogg Squash, what they cost, how long it took, and the methods used to study the 1992 arcade game.</p>
       </header>
 
       <section id="original" aria-labelledby="original-h">
         <h2 id="original-h">THE 1992 ARCADE GAME</h2>
-        <p>Hogg Squash recreates how Gaelco's arcade game <i>Squash</i> plays. It uses none of the original's art or sound, and the original's machine code doesn't run in it, but its ball physics is a port of the original's routines. These facts come from reading about the game, running it in an emulator and decompiling it (see <a href="#methods">Methods</a>).</p>
+        <p>Hogg Squash recreates how Gaelco's arcade game <i>Squash</i> plays. It uses none of the original's art or sound, and the original's machine code doesn't run in it, but its ball physics is a port of the original's routines. All of this was worked out by reading about the game, running it in an emulator and decompiling it (see <a href="#methods">Methods</a>).</p>
       </section>
 
       <section id="tools" aria-labelledby="tools-h">

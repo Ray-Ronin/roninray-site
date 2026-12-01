@@ -53,7 +53,10 @@ const plan = parsePlan(planText('docs/plan-v2.md') ?? planText('docs/plan.md') ?
 // 4. Playable old versions. The game has no build step, so its files at a commit are the whole game.
 /** @type {{ id: string, commit: string, tag: string, title: string, about: string, note?: string, modes?: { label: string, query: string }[], hash?: string, date?: string }[]} */
 const versions = readJson('content/versions.json');
-fs.rmSync(OUT_VERSIONS, { recursive: true, force: true });
+// Clear the old builds but keep public/versions/index.html, the list page (committed; the builds are git-ignored).
+if (fs.existsSync(OUT_VERSIONS))
+  for (const e of fs.readdirSync(OUT_VERSIONS, { withFileTypes: true }))
+    if (e.isDirectory()) fs.rmSync(path.join(OUT_VERSIONS, e.name), { recursive: true, force: true });
 for (const v of versions) {
   if (!/^[a-z0-9-]+$/.test(v.id)) throw new Error(`versions.json: id "${v.id}" may only use a-z, 0-9 and -`);
   const hash = gitText('rev-parse', '--verify', `${v.commit}^{commit}`).trim();
@@ -94,7 +97,7 @@ function addBadge(html, id, tag, date) {
   const day = new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'America/Chicago' });
   // Top centre, so it stays clear of the score panels in the side margins (S9 on) and the fullscreen button (S12 on).
   const badge = `<style>.build-badge{position:fixed;left:50%;top:6px;transform:translateX(-50%);z-index:9;padding:6px 9px;white-space:nowrap;background:rgba(200,16,46,.92);color:#fff;font:12px/1.2 Consolas,monospace;text-decoration:none}@media (max-height:500px){.build-badge{top:2px;padding:3px 6px;font-size:10px}}</style>`
-    + `<a class="build-badge" href="/old-versions/#v-${id}">&#9664; All versions &middot; ${tag}, ${day}</a>`;
+    + `<a class="build-badge" href="/versions/#v-${id}">&#9664; All versions &middot; ${tag}, ${day}</a>`;
   return html
     .replace(/<title>([^<]*)<\/title>/, `<title>$1 (${tag}, ${day})</title>`)
     .replace(/<\/body>/i, `  ${badge}\n</body>`);

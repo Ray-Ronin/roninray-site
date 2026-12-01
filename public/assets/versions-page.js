@@ -1,6 +1,7 @@
 // @ts-check
 // Play old versions page: one card per playable version, from public/build/data.json (made by scripts/build.mjs at
-// deploy time from content/versions.json). Each version is the game's files at that commit, served at /versions/<id>/.
+// deploy time from content/versions.json). Each version is the game's files at that commit, served at /versions/<id>/;
+// this list is /versions/ itself (public/versions/index.html).
 
 const TZ = 'America/Chicago';
 // Old versions open in a new tab so this list stays where you left it.

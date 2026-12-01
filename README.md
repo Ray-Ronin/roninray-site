@@ -11,9 +11,9 @@ The homepage and build log for **Hogg Squash**, Ronin Ray's GT Capstone project.
 | --- | --- | --- |
 | `/` | `public/index.html` | Arcade-style title screen: play the game, or read about the project |
 | `/about/` | `public/about/index.html` | Start here: purpose, guiding question, what was made, who did what |
-| `/research/` | `public/research/index.html` | Tools & Methods (nav: TOOLS): the 1992 arcade game, methods, tools, what it cost, how long it took (counted live by `assets/time.js`) |
+| `/tools/` | `public/tools/index.html` | Tools & Methods (nav: TOOLS): the 1992 arcade game, methods, tools, what it cost, how long it took (counted live by `assets/time.js`) |
 | `/build/` | `public/build/index.html` | The build log (process record): every game commit in plain English, each step collapsible |
-| `/old-versions/` | `public/old-versions/index.html` | Play old versions (nav: VERSIONS): one card per playable version, drawn by `assets/versions-page.js` from `data.json` |
+| `/versions/` | `public/versions/index.html` | Play old versions (nav: VERSIONS): one card per playable version, drawn by `assets/versions-page.js` from `data.json` |
 | `/findings/` | `public/findings/index.html` | Answers to my questions first, then the data, limitations, perspectives, ethics and reflection |
 | `/sources/` | `public/sources/index.html` | Works cited (MLA, each with a folded source record) and how AI work was checked |
 | `/glossary/` | `public/glossary/index.html` | The glossary. Not in the site nav (linked from Sources and every footer), so its nav marks no page as current |

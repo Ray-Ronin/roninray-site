@@ -21,16 +21,16 @@
   <div class="screen reading">
     <header class="masthead">
       <div class="hud">
-        <span><a href="/" style="color:inherit;text-decoration:none">&lt; START</a></span>
+        <span><a href="/">&lt; START</a></span>
         <span>GT CAPSTONE</span>
         <span class="hi">ABOUT</span>
       </div>
       <!-- Site nav: the same on every reading page (only aria-current moves). npm run check compares them. -->
       <nav class="site-nav" aria-label="Site">
         <a href="/about/" aria-current="page">ABOUT</a>
-        <a href="/research/">TOOLS</a>
+        <a href="/tools/">TOOLS</a>
         <a href="/build/">BUILD LOG</a>
-        <a href="/old-versions/">VERSIONS</a>
+        <a href="/versions/">VERSIONS</a>
         <a href="/findings/">FINDINGS</a>
         <a href="/sources/">SOURCES</a>
         <a href="/faq/">FAQ</a>
@@ -42,7 +42,7 @@
       <header class="intro">
         <h1 class="title">ABOUT THE<br>PROJECT</h1>
         <p>Hogg Squash is a squash game for the Hogg Middle School Razorbacks that plays in any web browser. It&rsquo;s my GT Capstone project.</p>
-        <p>Start here. This page says why I made it, the question behind it and what I made. The other pages show <a href="/research/">my tools and methods</a>, <a href="/build/">how it was built, step by step</a>, and <a href="/findings/">what I found</a>.</p>
+        <p>Start here. This page says why I made it, the question behind it and what I made. The other pages show <a href="/tools/">my tools and methods</a>, <a href="/build/">how it was built, step by step</a>, and <a href="/findings/">what I found</a>.</p>
         <a class="play" href="/hogg-squash/">PLAY HOGG SQUASH</a>
       </header>
 
@@ -75,11 +75,11 @@
           <ol class="subq">
             <li>
               <p>How accurately can a 1992 arcade game&rsquo;s rules and physics be rebuilt?</p>
-              <p class="where">How it was tested: <a href="/research/#methods">Tools &amp; methods &rarr; Methods</a> &middot; Answer: <a href="/findings/#a-accuracy">Findings &rarr; Question 1</a></p>
+              <p class="where">How it was tested: <a href="/tools/#methods">Tools &amp; methods &rarr; Methods</a> &middot; Answer: <a href="/findings/#a-accuracy">Findings &rarr; Question 1</a></p>
             </li>
             <li>
               <p>What did AI do well, and how were its mistakes caught?</p>
-              <p class="where">How AI output was checked: <a href="/sources/#ai-check">Sources &rarr; How AI work was checked</a> &middot; Answer: <a href="/findings/#answers">Findings &rarr; Answers to my questions</a></p>
+              <p class="where">How AI output was checked: <a href="/sources/#ai-check">Sources &rarr; How AI work was checked</a> &middot; Answer: <a href="/findings/#a-ai">Findings &rarr; Question 2</a></p>
             </li>
             <li>
               <p>Which decisions needed a person, and how did play-testing change the game?</p>
@@ -87,11 +87,11 @@
             </li>
             <li>
               <p>What are the ethical limits of reverse engineering and AI-made art and sound?</p>
-              <p class="where">Answer: <a href="/findings/#ethics">Findings &rarr; Ethics</a> &middot; Other views: <a href="/findings/#perspectives">Findings &rarr; Other perspectives</a></p>
+              <p class="where">Answer: <a href="/findings/#a-ethics">Findings &rarr; Question 4</a> &middot; Other views: <a href="/findings/#perspectives">Findings &rarr; Other perspectives</a></p>
             </li>
             <li>
               <p>What did I learn by building a game with AI that I wouldn&rsquo;t have learned without it?</p>
-              <p class="where">Answer: <a href="/findings/#answers">Findings &rarr; Answers to my questions</a> &middot; <a href="/findings/#reflection">Findings &rarr; My reflection</a></p>
+              <p class="where">Answer: <a href="/findings/#a-learned">Findings &rarr; Question 5</a> &middot; <a href="/findings/#reflection">Findings &rarr; My reflection</a></p>
             </li>
           </ol>
         </div>
@@ -105,13 +105,13 @@
           <!-- Modes, controls and touch: hogg-squash/README.md and docs/decisions.md ("Scope of version 1", "Mobile and touch"). Levels 1-9: decisions.md ("CPU difficulty"). -->
           <dd>Hogg Squash, a squash game that runs in any web browser, with nothing to install. Play alone against a computer opponent (its game AI) at one of 9 levels, or against a friend on one keyboard or two gamepads. On a phone or tablet, on-screen touch controls appear by themselves.</dd>
           <dt>HOW IT PLAYS</dt>
-          <!-- hogg-squash/CLAUDE.md (intro, "Physics core"); research summary: docs/research/squash-1992-research.md -->
-          <dd>It plays like Gaelco&rsquo;s arcade game <i>Squash</i> (1992): first to 9 points (rally scoring), a HARD and a SOFT shot, and ball physics rebuilt from the original by reverse engineering and tested against it. <a href="/research/#original">More about the 1992 game &rarr;</a></dd>
+          <!-- hogg-squash/CLAUDE.md (intro, "Physics core"); research summary: docs/tools/squash-1992-research.md -->
+          <dd>It plays like Gaelco&rsquo;s arcade game <i>Squash</i> (1992): first to 9 points (rally scoring), a HARD and a SOFT shot, and ball physics rebuilt from the original by reverse engineering and tested against it. <a href="/tools/#original">More about the 1992 game &rarr;</a></dd>
           <dt>THE LOOK AND SOUND</dt>
           <!-- Pixel art 640x360, palette, theme: docs/decisions.md ("Art"), docs/theme.md. Sound effects: decisions.md ("Audio"). -->
           <dd>All-original pixel art in Hogg red, black and white, with the school&rsquo;s Razorbacks shield. Original sound effects. Nothing is copied from the arcade game.</dd>
           <dt>THIS WEBSITE</dt>
-          <dd>Explains the project for someone reading it on their own: the <a href="/research/">tools and methods</a>, the <a href="/build/">build log</a> of every step with playable old versions, <a href="/findings/">what I found</a>, the <a href="/sources/">sources</a> and a <a href="/faq/">FAQ</a>.</dd>
+          <dd>Explains the project for someone reading it on their own: the <a href="/tools/">tools and methods</a>, the <a href="/build/">build log</a> of every step, <a href="/versions/">playable old versions</a>, <a href="/findings/">what I found</a>, the <a href="/sources/">sources</a> and a <a href="/faq/">FAQ</a>.</dd>
           <dt>WHO IT&rsquo;S FOR</dt>
           <dd>My classmates, squash players at Hogg, and GT judges and teachers. The game is for anyone who wants to play; the website is for anyone who wants to know how it was made.</dd>
         </dl>
@@ -126,7 +126,7 @@
           <dt>ME</dt>
           <dd>Chose the project and the arcade game to model it on. Directed the research. Decided what goes in the game and in what order. Play-tested it and decided what to fix after each play-test. Requested and approved all AI use for coding, art and sound.</dd>
           <dt>MY DAD</dt>
-          <dd>Paid for everything: the AI tools, the art and sound credits, the software and this website (<a href="/research/#spending">see what it all cost</a>). Helped me set up Cloudflare and GitHub, and connect the other tools to Claude. Backed the project from start to finish and was always up for a play-test.</dd>
+          <dd>Paid for everything: the AI tools, the art and sound credits, the software and this website (<a href="/tools/#spending">see what it all cost</a>). Helped me set up Cloudflare and GitHub, and connect the other tools to Claude. Backed the project from start to finish and was always up for a play-test.</dd>
           <dt>CLAUDE AND CLAUDE CODE</dt>
           <dd>AI assistants from Anthropic. Claude helped research the arcade game and plan the build. Claude Code wrote the game&rsquo;s code and this website, one short session at a time, and cleaned up the pixel art in Aseprite.</dd>
           <dt>SPRITECOOK AND ELEVENLABS</dt>
@@ -137,7 +137,7 @@
 
       <nav class="pager" aria-label="Reading order">
         <a rel="prev" href="/"><span>&larr; PREVIOUS</span>Start</a>
-        <a rel="next" href="/research/"><span>NEXT &rarr;</span>Tools &amp; methods</a>
+        <a rel="next" href="/tools/"><span>NEXT &rarr;</span>Tools &amp; methods</a>
       </nav>
     </main>
 

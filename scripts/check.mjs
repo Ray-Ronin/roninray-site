@@ -2,9 +2,10 @@
 //   Fails on: text still marked class="draft" or a reflection marked "draft": true (Ronin must put it in their own words first),
 //             internal links or files that don't exist, links to #anchors that aren't on the page,
 //             a site nav that differs from page to page, or one that doesn't mark its own page as current
-//             (a page that isn't in the nav, like the glossary, must mark none).
+//             (a page that isn't in the nav, like the glossary, must mark none),
+//             a redirect in public/_redirects that points to a missing page, or that hides a page still there.
 //   Lists:    sections marked class="todo" (not written yet; safe to publish, since they say so).
-// Old game versions (public/versions/) and data.json are made later in the build, so links to them are not checked.
+// Old game versions (public/versions/<id>/) and data.json are made later in the build, so links to them are not checked.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -13,15 +14,17 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUB = path.join(ROOT, 'public');
 
 /** Paths served by something other than this repo's public/ folder at deploy time. */
-const NOT_HERE = [/^\/hogg-squash(\/|$)/, /^\/versions\//, /^\/build\/data\.json$/];
-/** Ids the build page makes in the browser (build-page.js), so they're not in its HTML. */
-const DYNAMIC_IDS = { 'build/index.html': /^(latest|step-.+)$/, 'old-versions/index.html': /^v-.+$/ };
+/** /versions/ itself is the list page (checked); /versions/<id>/… are the old builds (made later, not checked). */
+const NOT_HERE = [/^\/hogg-squash(\/|$)/, /^\/versions\/[^/]+\//, /^\/build\/data\.json$/];
+/** Ids the build and versions pages make in the browser (build-page.js, versions-page.js), so they're not in their HTML. */
+const DYNAMIC_IDS = { 'build/index.html': /^(latest|step-.+)$/, 'versions/index.html': /^v-.+$/ };
 
 /** @param {string} dir @returns {string[]} */
 function htmlFiles(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => {
     const full = path.join(dir, e.name);
-    if (e.isDirectory()) return full === path.join(PUB, 'versions') ? [] : htmlFiles(full);
+    // Skip the old builds in public/versions/<id>/, but not the list page public/versions/index.html.
+    if (e.isDirectory()) return dir === path.join(PUB, 'versions') ? [] : htmlFiles(full);
     return e.name.endsWith('.html') ? [full] : [];
   });
 }
@@ -91,6 +94,16 @@ export function check({ allowDrafts = false } = {}) {
       else if (plain !== firstNav.nav) errors.push(`${name}: the site nav differs from ${firstNav.file}'s (keep them identical)`);
     }
   }
+
+  // Redirects for old URLs (public/_redirects, read by Cloudflare): each one must land on a page that exists.
+  const redirects = path.join(PUB, '_redirects');
+  if (fs.existsSync(redirects))
+    fs.readFileSync(redirects, 'utf8').split('\n').forEach((line, i) => {
+      const [from, to] = line.replace(/#.*/, '').trim().split(/\s+/);
+      if (!from || !to || /^https?:/.test(to)) return;
+      if (!resolve(to.split('#')[0], path.join(PUB, 'index.html'))) errors.push(`_redirects:${i + 1}: ${from} goes to ${to}, which doesn't exist`);
+      else if (resolve(from, path.join(PUB, 'index.html'))) errors.push(`_redirects:${i + 1}: ${from} still exists as a page, so the redirect hides it`);
+    });
 
   // Reflections in the log (content/reflections.json) are Ronin's own words: a draft one is a prompt not answered yet.
   const reflections = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'reflections.json'), 'utf8'));
