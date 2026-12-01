@@ -10,16 +10,18 @@ The homepage and build log for **Hogg Squash**, Ronin Ray's GT Capstone project.
 | Path | File | What it is |
 | --- | --- | --- |
 | `/` | `public/index.html` | Arcade-style title screen: play the game, or read about the project |
-| `/about/` | `public/about/index.html` | Start here: purpose, guiding question, what was made, milestones |
-| `/research/` | `public/research/index.html` | The 1992 arcade game, research methods, tools, how the game works |
-| `/build/` | `public/build/index.html` | The build log (process record): every game commit in plain English, playable old versions, and what's next |
-| `/findings/` | `public/findings/index.html` | Data, conclusions, limitations, perspectives and ethics |
-| `/sources/` | `public/sources/index.html` | Works cited (MLA) and glossary |
+| `/about/` | `public/about/index.html` | Start here: purpose, guiding question, what was made, who did what |
+| `/research/` | `public/research/index.html` | Tools & Methods (nav: TOOLS): the 1992 arcade game, methods, tools, what it cost, how long it took (counted live by `assets/time.js`) |
+| `/build/` | `public/build/index.html` | The build log (process record): every game commit in plain English, each step collapsible |
+| `/old-versions/` | `public/old-versions/index.html` | Play old versions (nav: VERSIONS): one card per playable version, drawn by `assets/versions-page.js` from `data.json` |
+| `/findings/` | `public/findings/index.html` | Answers to my questions first, then the data, limitations, perspectives, ethics and reflection |
+| `/sources/` | `public/sources/index.html` | Works cited (MLA, each with a folded source record) and how AI work was checked |
+| `/glossary/` | `public/glossary/index.html` | The glossary. Not in the site nav (linked from Sources and every footer), so its nav marks no page as current |
 | `/faq/` | `public/faq/index.html` | Answers to the hard questions |
 | `/versions/<id>/` | generated | The game exactly as it was at an older commit |
 | any unknown path | `public/404.html` | "Out of court" page |
 
-The reading pages share `assets/page.css`, the same site nav (in each page's HTML; keep them identical) and previous/next links in reading order: About, Research, Build log, Findings, Sources, FAQ.
+The reading pages share `assets/page.css`, the same site nav (in each page's HTML; keep them identical) and previous/next links in reading order: About, Tools & methods, Build log, Old versions, Findings, Sources, FAQ.
 
 ## Checks before a deploy
 `npm run check` (also the first step of `npm run build`, so a failure stops the deploy; `npm run dev` lists drafts instead of failing, so they can be previewed):
@@ -29,14 +31,13 @@ The reading pages share `assets/page.css`, the same site nav (in each page's HTM
 
 ## How the build log works
 `npm run build` (`scripts/build.mjs`) copies the game repo and writes two generated, git-ignored outputs:
-- `public/build/data.json`: every commit, the next steps from the game's `docs/plan-v2.md` (or `docs/plan.md` if it's missing), and the playable versions.
+- `public/build/data.json`: every commit and the playable versions. (It also lists the next steps from the game's plan, which the page no longer shows.)
 - `public/versions/<id>/`: the game's files at each commit in `content/versions.json`. The game has no build step, so those files are the whole game.
 
 Where the words come from:
 - **Commit summaries:** the `Build-log:` line at the end of each game commit message (the game's `CLAUDE.md` explains the rule). Commits from before that rule use `content/summaries.json`.
 - **Playable versions:** `content/versions.json`. To add one, add an entry with the commit, a title, a short description and the controls, then push.
 - **Intro text:** `public/build/index.html`.
-- **Feedback & revisions table:** written by hand in `public/build/index.html`. Add a row for each play-test, and teacher feedback in its own group.
 - **Reflections:** `content/reflections.json`, one per step tag, in Ronin's own words (`"draft": true` marks a prompt not answered yet, and fails `npm run check`). Shown on the last step with that tag.
 - **Research entry** (the first step in the log, from before the game repo's code): written by hand in `public/build/index.html`, inside `<ol id="log">`. `build-page.js` keeps it at the top when it rebuilds the log.
 

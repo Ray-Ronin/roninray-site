@@ -99,5 +99,37 @@
     "title": "Ready for release",
     "about": "The release polish: a How to play card, a fullscreen button, a flash when a point is won and touch-friendly wording on phones.",
     "note": "Keyboard, gamepad or touch screen."
+  },
+  {
+    "id": "s14b",
+    "commit": "5b7eccd",
+    "tag": "S14b",
+    "title": "Sound",
+    "about": "The first version with sound: racket hits, the ball on the walls and floor, a miss whoosh and menu bleeps, tuned after the CP-G play-test.",
+    "note": "Keyboard, gamepad or touch screen. Turn your sound on."
+  },
+  {
+    "id": "s15b",
+    "commit": "040f57d",
+    "tag": "S15b",
+    "title": "Character select",
+    "about": "Pick your player on a new character select screen, with Coach Zain as the first finished character.",
+    "note": "Keyboard, gamepad or touch screen."
+  },
+  {
+    "id": "v2",
+    "commit": "b6cd89f",
+    "tag": "CP-J",
+    "title": "Version 2.0: the tournament",
+    "about": "A tournament mode with a bracket, round titles and a trophy, released after the CP-J play-test.",
+    "note": "Keyboard, gamepad or touch screen."
+  },
+  {
+    "id": "s19",
+    "commit": "655e97c",
+    "tag": "S19",
+    "title": "Room for more characters",
+    "about": "The character select screen lays out any number of characters, ready for the new teachers joining the roster.",
+    "note": "Keyboard, gamepad or touch screen."
   }
 ]

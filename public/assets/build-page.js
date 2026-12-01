@@ -44,21 +44,7 @@ function render(data) {
   const lastOfTag = new Map(groups.map((g, i) => [g.tag, i]));
   const usedIds = new Set();
 
-  document.getElementById('hud-commits')?.replaceChildren(`COMMITS ${commits.length}`);
-
-  // Playable versions
-  $('versions').replaceChildren(...(data.versions ?? []).map((/** @type {any} */ v) => h('article', { class: 'version', id: `v-${v.id}` },
-    h('div', { class: 'v-head' }, h('span', { class: 'tag kind-session' }, v.tag), h('span', {}, day(v.date, true))),
-    h('h3', {}, v.title),
-    h('p', {}, v.about),
-    v.note ? h('p', { class: 'v-note' }, v.note) : null,
-    h('div', { class: 'v-play' },
-      h('a', { class: 'play', href: `/versions/${v.id}/`, ...NEW_TAB }, 'PLAY'),
-      (v.modes ?? []).map((/** @type {{ label: string, query: string }} */ m) =>
-        h('a', { class: 'play alt', href: `/versions/${v.id}/${m.query}`, ...NEW_TAB }, m.label)),
-    ),
-  )));
-  $('versions-section').hidden = !(data.versions ?? []).length;
+  document.getElementById('commit-count')?.replaceChildren(commits.length.toLocaleString('en-US'));
 
   // The log, oldest first
   $('log').replaceChildren(...(research ? [research] : []), ...groups.map((g, i) => {
@@ -69,15 +55,13 @@ function render(data) {
     const firstUse = !usedIds.has(id);
     usedIds.add(id);
     const reflection = g.tag && lastOfTag.get(g.tag) === i ? reflections[g.tag] : null;
-    // Play-tests link to their row in the feedback table, when it has one.
-    const row = g.kind === 'checkpoint' && document.getElementById(`fb-${g.tag}`);
     return h('li', { class: `step${g.kind === 'checkpoint' ? ' step-checkpoint' : ''}`, id: firstUse ? id : null },
       h('div', { class: 'step-side' },
         h('span', { class: `tag kind-${g.kind}` }, g.tag ?? 'GO'),
         h('span', { class: 'kind' }, KIND_LABEL[/** @type {keyof KIND_LABEL} */ (g.kind)] ?? ''),
       ),
       h('div', { class: 'step-body' },
-        h('h3', {}, g.title),
+        h('h3', {}, h('button', { type: 'button', class: 'step-toggle', 'aria-expanded': 'true' }, g.title)),
         h('p', { class: 'step-date' }, `${when} · ${g.commits.length} commit${g.commits.length === 1 ? '' : 's'}`),
         h('ol', { class: 'commits' }, g.commits.map(c => h('li', { class: 'commit' },
           h('p', { class: 'sum' }, c.live ? h('span', { class: 'new' }, 'NEW') : null, c.summary || c.subject),
@@ -90,28 +74,35 @@ function render(data) {
           h('p', { class: 'reflection-label' }, 'MY REFLECTION'),
           h('p', {}, reflection.text),
         ) : null,
-        row ? h('a', { class: 'step-link', href: `#${row.id}` }, 'What this play-test changed ↑') : null,
         v ? h('a', { class: 'play', href: `/versions/${v.id}/`, ...NEW_TAB }, 'Play this version') : null,
       ),
     );
   }));
 
-  // Up next, from the game's plan
-  $('next').replaceChildren(...(data.next ?? []).map((/** @type {any} */ n) => h('li', {},
-    h('span', {}, h('span', { class: `tag kind-${n.tag.startsWith('CP-') ? 'checkpoint' : n.tag.startsWith('A') ? 'art' : 'session'}` }, n.tag)),
-    h('span', {}, n.title, n.you ? h('span', { class: 'you' }, ' (play-test by me)') : null),
-  )));
-  $('next-section').hidden = !(data.next ?? []).length;
 
   if (data.generatedAt) $('updated').textContent = `Log rebuilt ${day(data.generatedAt, true)}. Newer commits appear here as soon as they're on GitHub.`;
 }
 
-// Collapse or expand every step's commit list. Starts expanded.
+/** Show or hide one step's commits. @param {Element} step @param {boolean} collapsed */
+function setCollapsed(step, collapsed) {
+  step.classList.toggle('collapsed', collapsed);
+  step.querySelector('.step-toggle')?.setAttribute('aria-expanded', String(!collapsed));
+}
+
+// Clicking a step's title collapses or expands that step. Steps start expanded.
+$('log').addEventListener('click', e => {
+  const btn = /** @type {Element} */ (e.target).closest('.step-toggle');
+  const step = btn?.closest('.step');
+  if (step) setCollapsed(step, !step.classList.contains('collapsed'));
+});
+
+// Collapse or expand every step at once.
 $('log-toggle').addEventListener('click', e => {
   const btn = /** @type {HTMLButtonElement} */ (e.currentTarget);
-  const collapsed = $('log').classList.toggle('collapsed');
-  btn.setAttribute('aria-expanded', String(!collapsed));
-  btn.textContent = collapsed ? 'EXPAND ALL' : 'COLLAPSE ALL';
+  const collapse = btn.getAttribute('aria-expanded') === 'true';
+  for (const step of $('log').querySelectorAll('.step')) setCollapsed(step, collapse);
+  btn.setAttribute('aria-expanded', String(!collapse));
+  btn.textContent = collapse ? 'EXPAND ALL' : 'COLLAPSE ALL';
 });
 
 async function main() {
@@ -122,7 +113,7 @@ async function main() {
     if (res.ok) data = await res.json();
   } catch { /* fall through to GitHub only */ }
   if (data) render(data);
-  else data = { commits: [], versions: [], next: [], head: null };
+  else data = { commits: [], versions: [], head: null };
 
   // Anything committed since the last deploy comes straight from GitHub (60 requests an hour per visitor).
   try {

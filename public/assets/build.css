@@ -1,19 +1,19 @@
-/* Build log page only: playable versions, the log and up next. Shared reading layout is in page.css. */
+/* Build log page only: playable versions and the log. Shared reading layout is in page.css. */
 
 /* Playable versions */
-.versions { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+.versions { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); gap: 10px; }
 .version {
-  display: grid; gap: 8px; align-content: start;
-  padding: 12px; background: var(--panel); border: 2px solid var(--line);
+  display: grid; gap: 6px; align-content: start;
+  padding: 10px; background: var(--panel); border: 2px solid var(--line);
   scroll-margin-top: 24px;
 }
 .version:target { border-color: var(--dot); }
-.v-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; color: var(--dim); }
-.version h3 { margin: 0; font: 600 17px/1.3 var(--text); color: var(--white); }
-.version p { margin: 0; font-size: 14px; }
+.v-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: var(--dim); }
+.version h3 { margin: 0; font: 600 15px/1.3 var(--text); color: var(--white); }
+.version p { margin: 0; font-size: 13px; line-height: 1.5; }
 .v-play { display: flex; flex-wrap: wrap; margin-top: 4px; gap: 8px; }
-.v-play .play { padding: 8px; gap: .5em; font-size: 11px; }
-.version .v-note { font-size: 13px; color: var(--dim); }
+.v-play .play { padding: 7px; gap: .5em; font-size: 10px; }
+.version .v-note { font-size: 12px; color: var(--dim); }
 
 /* The log */
 .log { list-style: none; margin: 0; padding: 0; display: grid; }
@@ -26,7 +26,7 @@
 .kind { font: 400 8px/1.4 var(--pixel); color: var(--dim); letter-spacing: .04em; }
 .step-body { display: grid; gap: 12px; padding-bottom: 40px; min-width: 0; }
 .step-body h3 { margin: 0; font: 600 19px/1.35 var(--text); color: var(--white); text-wrap: balance; }
-.jump { margin: -12px 0 0; }
+.jump { margin: -12px 0 0; display: flex; flex-wrap: wrap; gap: 6px 24px; }
 .log-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 .toggle {
   padding: 8px 10px; background: transparent; color: var(--dot); cursor: pointer;
@@ -34,9 +34,17 @@
 }
 .toggle:hover { border-color: var(--dot); }
 .toggle:focus-visible { outline: 3px solid var(--dot); outline-offset: 3px; }
-/* Collapsed: each step shows only its title, date and play link. */
-.log.collapsed .commits { display: none; }
-.log.collapsed .step-body { padding-bottom: 24px; }
+/* Each step's title is a button that shows or hides that step. Collapsed: only its title, date and play link. */
+.step-toggle {
+  display: inline; padding: 0; margin: 0; background: none; border: 0; cursor: pointer;
+  font: inherit; color: inherit; text-align: left;
+}
+.step-toggle::before { content: "\25BE"; display: inline-block; width: 1.1em; color: var(--dim); }
+.step.collapsed .step-toggle::before { content: "\25B8"; }
+.step-toggle:hover { color: var(--dot); }
+.step-toggle:focus-visible { outline: 3px solid var(--dot); outline-offset: 3px; }
+.step.collapsed .commits, .step.collapsed .reflection, .step.collapsed .step-more { display: none; }
+.step.collapsed .step-body { padding-bottom: 24px; }
 .step-date { margin: -6px 0 0; font-size: 13px; color: var(--dim); }
 .commits { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .commit { display: grid; gap: 3px; }
@@ -47,47 +55,15 @@
 .meta code { font: 600 12.5px var(--text); color: var(--dot); }
 .new { font: 400 8px/1 var(--pixel); color: #000; background: var(--dot); padding: 3px 5px 2px; margin-right: 6px; vertical-align: 1px; }
 
-/* Up next */
-.next { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.next li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 24px; align-items: baseline; }
-.next .you { font-size: 13px; color: var(--dim); }
-
 @media (max-width: 600px) {
-  .step, .next li { grid-template-columns: 1fr; gap: 10px; }
+  .step { grid-template-columns: 1fr; gap: 10px; }
   .step-side { grid-auto-flow: column; justify-content: start; align-items: center; gap: 12px; }
   .step-side::after { display: none; }
   .step-body { padding-bottom: 32px; }
 }
 
-/* Feedback & revisions: one row per play-test. Below 720 px each row stacks, labelled from data-label. */
-.fb { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.55; }
-.fb th { padding: 0 14px 10px 0; text-align: left; font: 400 9px/1.5 var(--pixel); color: var(--dim); border-bottom: 2px solid var(--line); }
-.fb td { padding: 14px 14px 14px 0; vertical-align: top; border-bottom: 1px solid var(--line); }
-.fb th:last-child, .fb td:last-child { padding-right: 0; }
-.fb thead th:first-child, .fb td:first-child { width: 96px; }
-.fb tbody + tbody th { padding-top: 28px; color: var(--white); }
-.fb tr { scroll-margin-top: 24px; }
-.fb tr:target td { background: var(--panel); }
-.fb .tag { text-decoration: none; }
-.fb-date, .fb-play { display: block; margin-top: 8px; }
-.fb-date { font-size: 12.5px; color: var(--dim); }
-.fb .todo { margin: 0; }
-
-/* The log: play-tests stand out, and carry a reflection and a link to the feedback table. */
+/* The log: play-tests stand out and carry a reflection. */
 .step-checkpoint .step-body h3 { color: var(--dot); }
 .reflection { display: grid; gap: 6px; padding: 12px 14px; background: var(--panel); border-left: 3px solid var(--dot); max-width: 62ch; }
 .reflection p { margin: 0; }
 .reflection-label { font: 400 8px/1.4 var(--pixel); color: var(--dot); }
-.step-link { justify-self: start; font-size: 14px; }
-
-@media (max-width: 720px) {
-  .fb thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .fb, .fb tbody, .fb tr, .fb td, .fb tbody th { display: block; width: auto; }
-  .fb tr { padding: 16px 0; border-bottom: 1px solid var(--line); }
-  .fb tbody:first-of-type tr:first-child { padding-top: 0; }
-  .fb td, .fb thead th:first-child, .fb td:first-child { width: auto; padding: 0 0 12px; border: 0; }
-  .fb td:last-child { padding-bottom: 0; }
-  .fb td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 4px; font: 400 8px/1.5 var(--pixel); color: var(--dim); }
-  .fb td[data-label="PLAY-TEST"]::before { display: none; }
-  .fb tbody + tbody th { padding-top: 12px; border: 0; }
-}

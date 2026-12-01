@@ -1,7 +1,8 @@
 // Checks the site's own pages before a deploy. Run by scripts/build.mjs (a failure stops the deploy) and by `npm run check`.
 //   Fails on: text still marked class="draft" or a reflection marked "draft": true (Ronin must put it in their own words first),
 //             internal links or files that don't exist, links to #anchors that aren't on the page,
-//             a site nav that differs from page to page, or one that doesn't mark its own page as current.
+//             a site nav that differs from page to page, or one that doesn't mark its own page as current
+//             (a page that isn't in the nav, like the glossary, must mark none).
 //   Lists:    sections marked class="todo" (not written yet; safe to publish, since they say so).
 // Old game versions (public/versions/) and data.json are made later in the build, so links to them are not checked.
 import fs from 'node:fs';
@@ -14,7 +15,7 @@ const PUB = path.join(ROOT, 'public');
 /** Paths served by something other than this repo's public/ folder at deploy time. */
 const NOT_HERE = [/^\/hogg-squash(\/|$)/, /^\/versions\//, /^\/build\/data\.json$/];
 /** Ids the build page makes in the browser (build-page.js), so they're not in its HTML. */
-const DYNAMIC_IDS = { 'build/index.html': /^(latest|v-.+|step-.+)$/ };
+const DYNAMIC_IDS = { 'build/index.html': /^(latest|step-.+)$/, 'old-versions/index.html': /^v-.+$/ };
 
 /** @param {string} dir @returns {string[]} */
 function htmlFiles(dir) {
@@ -81,7 +82,10 @@ export function check({ allowDrafts = false } = {}) {
     if (nav) {
       const current = [...nav.matchAll(/href="([^"]+)" aria-current="page"/g)].map(c => c[1]);
       const own = '/' + name.replace(/index\.html$/, '');
-      if (current.length !== 1 || current[0] !== own) errors.push(`${name}: the site nav should mark ${own} as the current page`);
+      // A page in the nav marks itself as current; a page that isn't in it (the glossary) marks nothing.
+      const inNav = nav.includes(`href="${own}"`);
+      if (inNav && (current.length !== 1 || current[0] !== own)) errors.push(`${name}: the site nav should mark ${own} as the current page`);
+      if (!inNav && current.length) errors.push(`${name}: the site nav should mark no page as current (${own} isn't in it)`);
       const plain = nav.replaceAll(' aria-current="page"', '');
       if (!firstNav) firstNav = { file: name, nav: plain };
       else if (plain !== firstNav.nav) errors.push(`${name}: the site nav differs from ${firstNav.file}'s (keep them identical)`);

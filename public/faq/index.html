@@ -25,11 +25,12 @@
         <span>GT CAPSTONE</span>
         <span class="hi">FAQ</span>
       </div>
-      <!-- Site nav: the same on /about/ /research/ /build/ /findings/ /sources/ /faq/ (only aria-current moves). npm run check compares them. -->
+      <!-- Site nav: the same on every reading page (only aria-current moves). npm run check compares them. -->
       <nav class="site-nav" aria-label="Site">
         <a href="/about/">ABOUT</a>
-        <a href="/research/">RESEARCH</a>
+        <a href="/research/">TOOLS</a>
         <a href="/build/">BUILD LOG</a>
+        <a href="/old-versions/">VERSIONS</a>
         <a href="/findings/">FINDINGS</a>
         <a href="/sources/">SOURCES</a>
         <a href="/faq/" aria-current="page">FAQ</a>
@@ -42,7 +43,7 @@
     <main class="page">
       <header class="intro">
         <h1 class="title">QUESTIONS</h1>
-        <p>The hard questions a judge might ask about this project. Each card gives a short answer, what the record shows, and where to check it.</p>
+        <p>The hard questions a judge might ask about this project. Each card gives a short answer and what the record shows.</p>
       </header>
 
       <section id="questions" aria-labelledby="questions-h">
@@ -54,9 +55,7 @@
               <dt>SHORT ANSWER</dt>
               <dd>No. Claude Code wrote it. I researched, planned, play-tested and made the decisions. I directed it, but I shouldn&rsquo;t say I programmed it.</dd>
               <dt>WHAT THE RECORD SHOWS</dt>
-              <dd>The site says this plainly, and the game&rsquo;s <a href="/sources/#g-commit">commits</a> are public, nearly all of them marked as co-authored by Claude Code. Whether directing an AI counts as making something is still an open question, in copyright law as well.</dd>
-              <dt>WHERE TO CHECK</dt>
-              <dd class="src"><a href="/about/#roles">About &rarr; Who did what</a>; <a href="/findings/#e-authorship">Findings &rarr; Who wrote the code</a>; <a href="https://github.com/Ray-Ronin/hogg-squash/commits/main" target="_blank" rel="noopener">the commits on GitHub</a>.</dd>
+              <dd>Nearly every <a href="https://github.com/Ray-Ronin/hogg-squash/commits/main" target="_blank" rel="noopener">commit on GitHub</a> is marked as co-authored by Claude Code. See <a href="/findings/#e-authorship">Who wrote the code</a>.</dd>
             </dl>
           </article>
 
@@ -66,9 +65,7 @@
               <dt>SHORT ANSWER</dt>
               <dd>Pushing is moving your code and changes into GitHub, and a repo is a folder with all the code. I honestly didn&rsquo;t learn much about coding, since Claude was doing it all for me.</dd>
               <dt>WHAT THE RECORD SHOWS</dt>
-              <dd>The record shows the decisions and the <a href="/sources/#g-play-test">play-test</a> notes, with dates. It can&rsquo;t show what was learned. One study found that students who practiced with a plain AI tool did worse on a later exam without it, so this question deserves a real answer and not an assumed one.</dd>
-              <dt>WHERE TO CHECK</dt>
-              <dd class="src"><a href="/findings/#a-learned">Findings &rarr; Question 5</a>; <a href="/findings/#v-teachers">Findings &rarr; Teachers and students</a>; <a href="/findings/#open">Findings &rarr; Open questions</a>.</dd>
+              <dd>The build log dates every decision and play-test, but it can&rsquo;t show what I learned. See <a href="/findings/#a-learned">Question 5</a>.</dd>
             </dl>
           </article>
 
@@ -78,9 +75,7 @@
               <dt>SHORT ANSWER</dt>
               <dd>Partly, and on purpose. The way it plays is modeled on the arcade game, and the ball physics is a port of its code. The art, the sound and the name aren&rsquo;t copied. The ROM file that was studied was downloaded from the My Abandonware website.</dd>
               <dt>WHAT THE RECORD SHOWS</dt>
-              <dd>The physics file is a <a href="/sources/#g-port">port</a> of the arcade&rsquo;s routines, using its shot tables and numbers, so the game ships more than an idea. The <a href="/sources/#g-rom">ROM</a>, its graphics and its sounds stayed out of the public code, and the AI art and sound tools were given nothing from it. The game also departs from the original in places: its levels, its drop shots and its look. The original has been re-released, and the project&rsquo;s records show no contact with its maker.</dd>
-              <dt>WHERE TO CHECK</dt>
-              <dd class="src"><a href="/findings/#v-gaelco">Findings &rarr; The people who made the original</a>; <a href="/findings/#p-accuracy-not-goal">Findings &rarr; The closest match wasn&rsquo;t always the best game</a>; <a href="/research/#c-levels">Research &rarr; Designing levels 1 to 9</a>.</dd>
+              <dd>The physics is a port of the arcade&rsquo;s routines, but the ROM, its graphics and sounds stayed out of the public code. The levels, drop shots and look all differ from the original.</dd>
             </dl>
           </article>
 
@@ -90,9 +85,7 @@
               <dt>SHORT ANSWER</dt>
               <dd>I don&rsquo;t know for sure, and I would rather say that than pretend. Courts have allowed it for some purposes, but mine is different from those cases. Nobody with legal training has looked at this project.</dd>
               <dt>WHAT THE RECORD SHOWS</dt>
-              <dd>The main U.S. case found <a href="/sources/#g-decompile">taking a program apart</a> to be <a href="/sources/#g-fair-use">fair use</a> when the goal was making games compatible, which isn&rsquo;t the goal here. A later law limits getting around access controls, and parts of this program were <a href="/sources/#g-encryption">encrypted</a> and then decrypted to read them, so that law may matter too. No lawyer has reviewed the project, and what the site says about the law is a student&rsquo;s reading, not legal advice.</dd>
-              <dt>WHERE TO CHECK</dt>
-              <dd class="src"><a href="/findings/#e-reverse">Findings &rarr; Reverse engineering</a>; <a href="/research/#m-decompile">Research &rarr; Decompiling</a>; <a href="/sources/#src-sega">the Sega case</a> and <a href="/sources/#src-circular92">the 1998 law</a> on Sources.</dd>
+              <dd>The main court case allowed decompiling to make games compatible, which isn&rsquo;t my goal, and parts of the program were encrypted, so a 1998 law may matter too. See <a href="/findings/#e-reverse">Reverse engineering</a>.</dd>
             </dl>
           </article>
 
@@ -102,9 +95,7 @@
               <dt>SHORT ANSWER</dt>
               <dd>The hard parts of this game had to be custom anyway. An engine&rsquo;s physics couldn&rsquo;t do what the arcade does, so it would mostly have helped with drawing. I tried plain Canvas first, it worked, so I kept it.</dd>
               <dt>WHAT THE RECORD SHOWS</dt>
-              <dd>The project compared plain <a href="/sources/#g-canvas">Canvas</a> with one <a href="/sources/#g-game-engine">game framework</a>, Phaser, in a <a href="/sources/#g-trade-study">trade study</a>. Phaser&rsquo;s physics is 2D only and can&rsquo;t do the arcade&rsquo;s rules, so the game&rsquo;s own physics was needed either way. The choice had a cost: menus, animation and input all had to be written instead of coming ready-made. Other engines, such as Unity or Godot, weren&rsquo;t compared, so the record can&rsquo;t say they would have been worse.</dd>
-              <dt>WHERE TO CHECK</dt>
-              <dd class="src"><a href="/research/#m-compare">Research &rarr; Comparing options</a>; <a href="/build/#fb-CP-A">the CP-A row of the feedback table</a>.</dd>
+              <dd>I compared plain Canvas with Phaser only (<a href="/research/#m-compare">Comparing options</a>). Menus, animation and input had to be written by hand, and other engines like Unity or Godot weren&rsquo;t compared.</dd>
             </dl>
           </article>
 
@@ -114,9 +105,7 @@
               <dt>SHORT ANSWER</dt>
               <dd>I tested it instead of trusting it. Tests compare my ball with recordings of the real arcade game. It matches exactly between racket hits and less exactly at the moment of a hit. &ldquo;Right&rdquo; here means it matches the arcade, not real-life squash.</dd>
               <dt>WHAT THE RECORD SHOWS</dt>
-              <dd><a href="/sources/#g-golden-test">Golden tests</a> and flight tests compare the game with two recordings, and they run again after every change (<a href="/sources/#g-regression-test">regression testing</a>). There are limits. The AI also wrote the tests, so a test could share the code&rsquo;s mistake. The recordings come from one version of the game, run in an <a href="/sources/#g-emulator">emulator</a> and not on a real machine. Separately, the court&rsquo;s size was checked against the world governing body&rsquo;s official specification.</dd>
-              <dt>WHERE TO CHECK</dt>
-              <dd class="src"><a href="/research/#accuracy">Research &rarr; How close is the match?</a>; <a href="/findings/#p-physics">Findings &rarr; The physics is exact between hits</a>; <a href="/findings/#l-rom">Findings &rarr; One ROM version</a>; <a href="/sources/#ai-check">Sources &rarr; How AI work was checked</a>; <a href="/sources/#court-check">Sources &rarr; The court check</a>.</dd>
+              <dd>Golden tests rerun after every change (<a href="/findings/#a-accuracy">results</a>). The AI also wrote the tests, and the recordings come from one version of the game in an emulator.</dd>
             </dl>
           </article>
 
@@ -126,9 +115,7 @@
               <dt>SHORT ANSWER</dt>
               <dd>I would ask more people to play-test the game, to get more ideas for improvements I could add in the future to make it more fun.</dd>
               <dt>WHAT THE RECORD SHOWS</dt>
-              <dd>The biggest gaps the project recorded: one person did all the play-testing, no squash players have given feedback yet, the records show no answer from the school on its logo and no contact with the arcade game&rsquo;s maker, and no one has tested whether Ronin could change the game without AI.</dd>
-              <dt>WHERE TO CHECK</dt>
-              <dd class="src"><a href="/findings/#l-one-person">Findings &rarr; One person did the play-testing</a>; <a href="/findings/#v-squash">Findings &rarr; Squash players</a>; <a href="/findings/#open">Findings &rarr; Open questions</a>; <a href="/findings/#reflection">Findings &rarr; My reflection</a>.</dd>
+              <dd>Most play-testing was done by my dad and me, and my friends tested it only once. No squash players have given feedback yet.</dd>
             </dl>
           </article>
         </div>
@@ -142,6 +129,7 @@
 
     <footer class="foot">
       <span>&copy; 2026 RONIN RAY</span>
+      <a href="/glossary/">GLOSSARY</a>
       <span>GT CAPSTONE &middot; HOGG MIDDLE SCHOOL</span>
     </footer>
   </div>

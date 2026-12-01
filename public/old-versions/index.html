@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Play Old Versions · Hogg Squash · Ronin Ray</title>
+  <meta name="description" content="Play Hogg Squash exactly as it was at each step of the build, from the first physics test to version 2.0.">
+  <meta property="og:title" content="Play Old Versions · Hogg Squash">
+  <meta property="og:description" content="Play Hogg Squash exactly as it was at each step of the build, from the first physics test to version 2.0.">
+  <meta property="og:url" content="https://roninray.com/old-versions/">
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Press+Start+2P&display=swap">
+  <link rel="stylesheet" href="/assets/arcade.css">
+  <link rel="stylesheet" href="/assets/page.css">
+  <link rel="stylesheet" href="/assets/build.css">
+  <script src="/assets/keys.js" defer></script>
+  <script src="/assets/versions-page.js" type="module"></script>
+</head>
+<body>
+  <div class="screen reading">
+    <header class="masthead">
+      <div class="hud">
+        <span><a href="/" style="color:inherit;text-decoration:none">&lt; START</a></span>
+        <span>GT CAPSTONE</span>
+        <span class="hi">VERSIONS</span>
+      </div>
+      <!-- Site nav: the same on every reading page (only aria-current moves). npm run check compares them. -->
+      <nav class="site-nav" aria-label="Site">
+        <a href="/about/">ABOUT</a>
+        <a href="/research/">TOOLS</a>
+        <a href="/build/">BUILD LOG</a>
+        <a href="/old-versions/" aria-current="page">VERSIONS</a>
+        <a href="/findings/">FINDINGS</a>
+        <a href="/sources/">SOURCES</a>
+        <a href="/faq/">FAQ</a>
+        <a class="nav-play" href="/hogg-squash/">PLAY &#9654;</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <header class="intro">
+        <h1 class="title">PLAY OLD<br>VERSIONS</h1>
+        <p>The game exactly as it was at each step, oldest first, so you can see how it grew. Each one opens in a new tab. What changed at each step is in the <a href="/build/">build log</a>.</p>
+      </header>
+
+      <section id="versions-section" aria-label="Playable versions">
+        <div class="versions" id="versions"></div>
+        <p class="status" id="versions-status"></p>
+        <noscript><p class="status">This list needs JavaScript.</p></noscript>
+      </section>
+
+      <nav class="pager" aria-label="Reading order">
+        <a rel="prev" href="/build/"><span>&larr; PREVIOUS</span>How I built it</a>
+        <a rel="next" href="/findings/"><span>NEXT &rarr;</span>What I found</a>
+      </nav>
+    </main>
+
+    <footer class="foot">
+      <span>&copy; 2026 RONIN RAY</span>
+      <a href="/glossary/">GLOSSARY</a>
+      <span>GT CAPSTONE &middot; HOGG MIDDLE SCHOOL</span>
+    </footer>
+  </div>
+</body>
+</html>

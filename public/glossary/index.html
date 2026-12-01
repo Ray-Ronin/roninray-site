@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Glossary · Hogg Squash · Ronin Ray</title>
+  <meta name="description" content="The technical words used on the Hogg Squash GT Capstone website, explained in plain words.">
+  <meta property="og:title" content="Glossary · Hogg Squash">
+  <meta property="og:description" content="The technical words used on the Hogg Squash GT Capstone website, explained in plain words.">
+  <meta property="og:url" content="https://roninray.com/glossary/">
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Press+Start+2P&display=swap">
+  <link rel="stylesheet" href="/assets/arcade.css">
+  <link rel="stylesheet" href="/assets/page.css">
+  <!-- Styles used only on this page. -->
+  <style>
+    .glossary { display: grid; gap: 16px; margin: 0; }
+    .glossary div { display: grid; gap: 4px; }
+    .glossary dt { font-weight: 600; color: var(--white); scroll-margin-top: 24px; }
+    .glossary dt:target { color: var(--dot); }
+    .glossary dd { margin: 0; }
+  </style>
+  <script src="/assets/keys.js" defer></script>
+</head>
+<body>
+  <div class="screen reading">
+    <header class="masthead">
+      <div class="hud">
+        <span><a href="/" style="color:inherit;text-decoration:none">&lt; START</a></span>
+        <span>GT CAPSTONE</span>
+        <span class="hi">GLOSSARY</span>
+      </div>
+      <!-- Site nav: the same on every reading page (only aria-current moves). npm run check compares them. -->
+      <nav class="site-nav" aria-label="Site">
+        <a href="/about/">ABOUT</a>
+        <a href="/research/">TOOLS</a>
+        <a href="/build/">BUILD LOG</a>
+        <a href="/old-versions/">VERSIONS</a>
+        <a href="/findings/">FINDINGS</a>
+        <a href="/sources/">SOURCES</a>
+        <a href="/faq/">FAQ</a>
+        <a class="nav-play" href="/hogg-squash/">PLAY &#9654;</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <header class="intro">
+        <h1 class="title">GLOSSARY</h1>
+        <p>The technical words used on this site, in plain words. They are in alphabetical order.</p>
+      </header>
+
+      <section id="terms" aria-label="Terms">
+        <!-- Anchor ids: "g-" + the term in lower case, words joined by hyphens. Keep them stable so a term can be linked. -->
+        <dl class="glossary">
+          <div><dt id="g-canvas">Canvas</dt><dd>The part of a web browser that lets a program draw pictures on a page. Hogg Squash draws with plain HTML5 Canvas and no game engine.</dd></div>
+          <div><dt id="g-checkpoint">Checkpoint</dt><dd>A planned stop in the build where I play-test the game and decides what to change before more is built. This project had checkpoints CP-A to CP-J.</dd></div>
+          <div><dt id="g-commit">Commit</dt><dd>One saved change in version control, with a message saying what changed and why. The build log is made from the project&rsquo;s commits.</dd></div>
+          <div><dt id="g-competitive-analysis">Competitive analysis</dt><dd>Studying similar products to learn what works before designing your own.</dd></div>
+          <div><dt id="g-decompile">Decompile</dt><dd>To turn a program&rsquo;s machine code (the numbers a processor runs) back into code a person can read. The result is a best guess with no original names or comments. Done here with Ghidra.</dd></div>
+          <div><dt id="g-deployment">Deployment</dt><dd>Putting a new version of the game or site on the internet so anyone can use it. Here, pushing to GitHub deploys to Cloudflare.</dd></div>
+          <div><dt id="g-emulator">Emulator</dt><dd>A program that copies old hardware in software, so a game made for it runs on a modern computer, as close to the original as the emulator&rsquo;s authors can get it. MAME is an arcade emulator.</dd></div>
+          <div><dt id="g-encryption">Encryption</dt><dd>Scrambling data so it can&rsquo;t be read without knowing how to unscramble it (decrypting). Gaelco encrypted parts of the arcade&rsquo;s program.</dd></div>
+          <div><dt id="g-game-ai">Game AI</dt><dd>The rules that make a computer-controlled player act. It isn&rsquo;t generative AI: it follows rules written into the game and doesn&rsquo;t learn.</dd></div>
+          <div><dt id="g-game-balancing">Game balancing</dt><dd>Adjusting a game&rsquo;s numbers after testing so that it&rsquo;s fair and the challenge feels right.</dd></div>
+          <div><dt id="g-game-engine">Game engine</dt><dd>Ready-made code that a game is built on, giving it drawing, input, sound and often physics. Unity and Godot are engines; Phaser is a smaller framework of the same kind.</dd></div>
+          <div><dt id="g-generative-ai">Generative AI</dt><dd>AI that makes new text, code, pictures or sound from a written request (a prompt). Claude, SpriteCook and ElevenLabs are generative AI.</dd></div>
+          <div><dt id="g-golden-test">Golden test</dt><dd>A test that compares the program&rsquo;s output with a recording known to be right (the &ldquo;golden&rdquo; copy). Here, the recording is the 1992 game&rsquo;s ball, frame by frame.</dd></div>
+          <div><dt id="g-iteration">Iteration</dt><dd>Building something in rounds: make it, test it, change it, repeat. Each round is an iteration.</dd></div>
+          <div><dt id="g-machine-code">Machine code</dt><dd>The numbers a processor actually runs. People rarely read it directly; it&rsquo;s what a decompiler starts from.</dd></div>
+          <div><dt id="g-pixel-art">Pixel art</dt><dd>Art drawn one visible square (pixel) at a time. Hogg Squash&rsquo;s art is made for a 640&times;360 screen.</dd></div>
+          <div><dt id="g-play-test">Play-test</dt><dd>Playing a game to find problems and judge how it feels, then writing down what to change.</dd></div>
+          <div><dt id="g-port">Port</dt><dd>A version of a program rewritten to run on a different system while doing the same thing. Hogg Squash&rsquo;s ball physics is a JavaScript port of the arcade&rsquo;s routines.</dd></div>
+          <div><dt id="g-primary-source">Primary source</dt><dd>The original thing or first-hand evidence: the game itself, its code, an official rulebook.</dd></div>
+          <div><dt id="g-rally-scoring">Rally scoring</dt><dd>A scoring system where every rally (one exchange of shots) wins someone a point, whoever served.</dd></div>
+          <div><dt id="g-regression-test">Regression test</dt><dd>A test run after every change to make sure nothing that used to work has broken (&ldquo;regressed&rdquo;).</dd></div>
+          <div><dt id="g-reverse-engineering">Reverse engineering</dt><dd>Working out how something was made by studying the finished thing: here, running the 1992 game in an emulator and decompiling its code to learn its rules.</dd></div>
+          <div><dt id="g-rom">ROM</dt><dd>Read-only memory: the chips that hold an arcade game&rsquo;s program, graphics and sounds. A copy of them is also called a ROM. The project studied one for reference. Its files, art and sound aren&rsquo;t in the game, but the ball physics was ported from its program.</dd></div>
+          <div><dt id="g-secondary-source">Secondary source</dt><dd>A source that describes, reviews or explains something at second hand, such as a review or an encyclopedia article.</dd></div>
+          <div><dt id="g-simulation">Simulation</dt><dd>Running a model of something on a computer, often many times, to measure what happens. Here, a robot player plays 1,000 rallies at each level.</dd></div>
+          <div><dt id="g-sprite">Sprite</dt><dd>A small picture that moves around the screen, like a player or the ball. An animation is a set of sprites shown one after another.</dd></div>
+          <div><dt id="g-test-automation">Test automation</dt><dd>Using scripts to run tests with no person at the controls.</dd></div>
+          <div><dt id="g-trade-study">Trade study</dt><dd>Comparing options against a written list of needs before choosing, sometimes scored in a table (a decision matrix).</dd></div>
+          <div><dt id="g-usability-testing">Usability testing</dt><dd>Watching people use a product to find where it confuses them.</dd></div>
+          <div><dt id="g-version-control">Version control</dt><dd>A system that saves every change to the code with a date and a message, so any old version can be brought back. This project uses Git and GitHub.</dd></div>
+        </dl>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>&copy; 2026 RONIN RAY</span>
+      <a href="/glossary/">GLOSSARY</a>
+      <span>GT CAPSTONE &middot; HOGG MIDDLE SCHOOL</span>
+    </footer>
+  </div>
+</body>
+</html>
